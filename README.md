@@ -131,3 +131,24 @@ RF-20	||Gestión de Seguridad|| Alta||	Protege los datos y el acceso al sistema.
 
 
 
+5.2. Priorización de requisitos no funcionales.
+ID	||Requerimiento no funcional  ||	Prioridad	|| Justificación
+RNF-01	||Usabilidad ||	Alta ||	Facilita que clientes y administradores utilicen el sistema de manera sencilla y eficiente.
+RNF-02 ||	Disponibilidad ||	Alta ||	Permite que el sistema esté operativo durante el horario de atención de la agencia.
+RNF-03||	Rendimiento||	Media ||	Permite realizar consultas y operaciones rápidamente, mejorando la experiencia del usuario.
+RNF-04	||Seguridad de Acceso	|| Alta||	Evita que personas no autorizadas accedan a las funcionalidades protegidas del sistema.
+RNF-05	||Protección de Contraseñas	|| Alta	 ||Protege las credenciales de los usuarios y reduce el riesgo de exposición de información sensible.
+RNF-06||	Integridad de Datos	||Alta||	Garantiza que la información almacenada sea correcta, válida y consistente.
+RNF-07||	Persistencia de Datos	||Alta||	Permite conservar la información de usuarios, destinos, paquetes turísticos y reservas.
+RNF-08||	Mantenibilidad	||Media||	Facilita realizar modificaciones, actualizaciones y correcciones en el código del sistema.
+RNF-09||	Escalabilidad||	Media	||Permite incorporar nuevas funcionalidades sin afectar significativamente el funcionamiento del sistema.
+RNF-10||	Confiabilidad	||Alta	Permite que el sistema funcione correctamente y disminuye los errores durante su utilización.
+RNF-11	||Validación de Información||	Alta||	Evita el ingreso de datos incorrectos que puedan afectar el funcionamiento del sistema.
+RNF-12	||Compatibilidad	||Alta||	Garantiza que el sistema pueda ejecutarse en equipos que cuenten con Python y SQLite.
+RNF-13	||Legibilidad del Código||	Media	||Facilita la comprensión, mantenimiento y futuras modificaciones del código fuente.
+RNF-14||	Respaldo de Información	||Alta	||Permite realizar copias de seguridad para prevenir la pérdida de información importante.
+RNF-15||	Manejo de Errores	||Alta||	Permite informar claramente los errores y facilita que los usuarios puedan corregirlo
+
+
+
+
