@@ -47,3 +47,49 @@ RF-19: Almacenar Información en Base de Datos
 El sistema deberá guardar la información de usuarios, destinos, paquetes turísticos y reservas en una base de datos persistente
 RF-20: Gestión de Seguridad
 El sistema deberá proteger el acceso a la información mediante mecanismos de autenticación y control de acceso de usuarios. 
+
+
+
+
+4.Requisitos No Funcionales
+RNF-01: Usabilidad
+El sistema deberá proporcionar una interfaz intuitiva y fácil de utilizar para clientes y administradores, permitiendo realizar las tareas principales sin capacitación especializada. 
+RNF-02: Disponibilidad
+El sistema deberá estar disponible para su utilización durante el horario de operación definido por la empresa. 
+RNF-03: Rendimiento
+El sistema deberá responder a las consultas y operaciones realizadas por los usuarios en un tiempo inferior a 3 segundos bajo condiciones normales de uso. 
+RNF-04: Seguridad de Acceso
+El sistema deberá requerir autenticación mediante usuario y contraseña antes de permitir el acceso a las funcionalidades protegidas. 
+RNF-05: Protección de Contraseñas
+Las contraseñas de los usuarios deberán almacenarse cifradas o mediante funciones hash para evitar su exposición en caso de acceso no autorizado a la base de datos
+RNF-06: Integridad de Datos
+El sistema deberá garantizar que los datos almacenados sean consistentes y válidos mediante mecanismos de validación y control de errores. 
+RNF-07: Persistencia de Datos
+La información de usuarios, destinos, paquetes turísticos y reservas deberá mantenerse almacenada permanentemente en una base de datos. 
+RNF-08: Mantenibilidad
+El código fuente deberá desarrollarse utilizando Programación Orientada a Objetos para facilitar futuras actualizaciones y correcciones. 
+RNF-09: Escalabilidad
+La estructura del sistema deberá permitir la incorporación de nuevas funcionalidades sin afectar significativamente las existentes. 
+RNF-10: Confiabilidad
+El sistema deberá operar de forma estable y minimizar errores durante su ejecución dentro del entorno compatible definido ,procesando correctamente  las entradas validas de los  usuarios y manejando de manera controlada la excepciones o fallos 
+RNF-11: Validación de Información
+El sistema deberá validar los datos ingresados por los usuarios antes de procesarlos o almacenarlos. 
+RNF-12: Compatibilidad
+El sistema deberá poder ejecutarse correctamente en equipos que cuenten con Python y SQLite instalados. 
+RNF-13: Legibilidad del Código
+El código fuente deberá estar documentado y organizado en módulos para facilitar su comprensión y mantenimiento instalado indicando si aplica la versión  mínima o sistema operativo especifico . Verificando  la disponibilidad del entorno  y la base de datos antes de operar para evitar fallos no controlados. 
+RNF-14: Respaldo de Información
+La base de datos deberá permitir la realización de copias de seguridad para evitar la pérdida de información. 
+RNF-15: Manejo de Errores
+El sistema deberá mostrar mensajes claros al usuario cuando ocurra un error de validación o procesamiento.
+
+
+
+
+
+
+
+
+
+
+
