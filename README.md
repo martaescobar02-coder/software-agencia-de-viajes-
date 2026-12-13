@@ -1,12 +1,12 @@
 # software-agencia-de-viajes-
 creación de un software   y informe con los datos requeridos 
 informe :
-2.Descripción de la empresa
+#2.Descripción de la empresa
 Viajes Aventura es una agencia de viajes dedicada a ofrecer destinos y paquetes turísticos a sus clientes.
 Para mejorar la administración de sus servicios, se propone desarrollar un sistema informático que permita gestionar destinos, paquetes turísticos, usuarios y reservas de manera organizada y segura.
 
 
-3.Requisitos Funcionales
+#3.Requisitos Funcionales
 RF-01: Registro de Usuarios
 El sistema deberá permitir que los clientes creen una cuenta ingresando nombre, correo electrónico y contraseña. 
 RF-02: Inicio de Sesión
@@ -51,7 +51,7 @@ El sistema deberá proteger el acceso a la información mediante mecanismos de a
 
 
 
-4.Requisitos No Funcionales
+#4.Requisitos No Funcionales
 RNF-01: Usabilidad
 El sistema deberá proporcionar una interfaz intuitiva y fácil de utilizar para clientes y administradores, permitiendo realizar las tareas principales sin capacitación especializada. 
 RNF-02: Disponibilidad
@@ -83,12 +83,50 @@ La base de datos deberá permitir la realización de copias de seguridad para ev
 RNF-15: Manejo de Errores
 El sistema deberá mostrar mensajes claros al usuario cuando ocurra un error de validación o procesamiento.
 
+#
+
+ID	|| Requerimiento funcional	|| Prioridad 	  ||  Justificación
+
+RF-01|| Registro de Usuarios    ||     alta     ||	Permite crear cuentas para acceder al sistema.
+
+RF-02|| Inicio de Sesión        ||     alta	     ||   Es necesario para controlar el acceso de los usuarios.
+
+RF-03 || Validación de Credenciales|| alta	||Garantiza que solo usuarios autorizados ingresen al sistema
+
+RF-04||Registrar Destino Turístico|||alta||	Es una función fundamental para gestionar la oferta de viajes.
+
+RF-05||	Modificar Destino Turístico||media	||Permite mantener actualizada la información de los destinos.
+
+RF-06||Eliminar Destino Turístico||Media||Facilita la administración de destinos obsoletos o no disponible
 
 
+RF-07||Consultar Destinos Turísticos||	Alta ||Los clientes necesitan visualizar los destinos disponibles.
 
+RF-08	||Crear Paquetes Turísticos  ||Alta ||	Es esencial para ofrecer servicios turísticos a los clientes.
 
+RF-09	||Registrar Fechas de Viaje ||alta	Permite definir la planificación de cada paquete turístico.
 
+RF-10	||Registrar Costos de Paquetes||Alta||Necesario para informar y gestionar los precios de venta.
 
+RF-11	||Consultar Paquetes Disponibles ||Alta ||	Permite a los clientes conocer las opciones disponibles.
+RF-12||	Calcular Costos de Viaje ||	Media ||	Automatiza el cálculo de precios y reduce errores.
+
+	
+RF-13||	Realizar Reserva||alta	||Constituye el objetivo principal del sistema.
+
+RF-14	||Registrar Reserva || alta	||Permite almacenar la información de cada reserva realizada
+
+RF-15||	Consultar Historial de Reservas ||media	||  Facilita el seguimiento de reservas efectuadas por los clientes.
+	
+RF-16	||Modificar Reserva||	media||	Permite actualizar datos cuando sea necesario.
+
+RF-17	||Cancelar Reserva||	alta||	Entrega flexibilidad en la gestión de reservas.
+
+RF-18	||Validar Información Ingresada|| Alta||	Evita errores e inconsistencias en los datos almacenados.
+
+RF-19	||Almacenar Información en Base de Datos||Alta||	Garantiza la persistencia de la información del sistema.
+
+RF-20	||Gestión de Seguridad|| Alta||	Protege los datos y el acceso al sistema.
 
 
 
