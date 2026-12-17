@@ -1,3 +1,4 @@
+<img width="2160" height="1878" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/68a51928-2a83-4a51-ae0d-6a54425d6d19" />
 # software-agencia-de-viajes-
 creación de un software   y informe con los datos requeridos 
 informe :
