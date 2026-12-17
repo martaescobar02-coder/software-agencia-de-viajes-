@@ -1,4 +1,4 @@
-from usuario import Usuario
+from dominio.usuario import Usuario
 from base_datos import BaseDatos
 
 

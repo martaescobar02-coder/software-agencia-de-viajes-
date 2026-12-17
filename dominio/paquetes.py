@@ -1,4 +1,4 @@
-from base_datos import BaseDatos
+from bd.base_datos import BaseDatos
 from datetime import datetime
 
 

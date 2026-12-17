@@ -1,0 +1,28 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Archivos de caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Base de datos SQLite local
+*.db
+*.sqlite3
+*.db-journal
+
+# Configuración de editores (VS Code / PyCharm)
+.vscode/
+.idea/
+
+# Variables de entorno o secretos
+.env
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

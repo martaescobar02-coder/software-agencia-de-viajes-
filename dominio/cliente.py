@@ -1,5 +1,5 @@
-from usuario import Usuario
-from base_datos import BaseDatos
+from dominio.usuario import Usuario
+from bd.base_datos import BaseDatos
 
 
 class Cliente(Usuario):
