@@ -2,7 +2,6 @@ import customtkinter as ctk
 from tkinter import messagebox, simpledialog
 from pathlib import Path
 from PIL import Image
-import os
 
 from dominio.autenticacion import Autenticacion
 from base_datos.base_datos import (
@@ -41,6 +40,7 @@ class InterfazViajesAventura(ctk.CTk):
         self.configure(fg_color=FONDO)
 
         self.usuario_actual = None
+        self._refs_imagenes = []
 
         self.crear_estructura()
         self.mostrar_inicio()
@@ -105,7 +105,7 @@ class InterfazViajesAventura(ctk.CTk):
             ).pack(pady=(12, 4))
 
             if rol == "cliente":
-                self.crear_boton_menu("🧾 Mis Reservas", self.mostrar_mis_reservas, color=MENTA_OSCURO)
+                self.crear_boton_menu("📋 Mis Reservas", self.mostrar_mis_reservas, color=MENTA_OSCURO)
             elif rol == "administrador":
                 self.crear_boton_menu("⚙ Gestionar Paquetes", self.mostrar_gestion_paquetes, color=MENTA_OSCURO)
 
@@ -116,67 +116,38 @@ class InterfazViajesAventura(ctk.CTk):
         for widget in self.area_contenido.winfo_children():
             widget.destroy()
 
-
     def cargar_imagen(self, nombre_destino, tamaño=(200, 105)):
-        nombre_limpio = nombre_destino.lower().replace(" ", "_")
-        mapa_fotos = {
-            "brasil": "cristo redendor",
-            "mexico": "paya del carmen",
-            "paris":"torre eiffel",
-            "chile":"pucon",
-            "peru":"macchu pichu",
-            "chile":"Rapa Nui",
-            
-        }
-        nombre_archivo = mapa_fotos.get(nombre_limpio, nombre_limpio)
+        reemplazos = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", " ": "_"}
+        nombre_limpio = str(nombre_destino).lower().strip()
+        for orig, nuevo in reemplazos.items():
+            nombre_limpio = nombre_limpio.replace(orig, nuevo)
 
+        # Sube de dominio/ a la carpeta principal del proyecto
         carpeta = Path(__file__).resolve().parent.parent / "imagenes"
-        for ext in (".png", ".jpg", ".jpeg"):
-            ruta = carpeta / f"{nombre_archivo}{ext}"
-            if ruta.exists():
-                img = Image.open(ruta)
-                return ctk.CTkImage(light_image=img, dark_image=img, size=tamaño)
+        if not carpeta.exists():
+            return None
+
+        palabras_clave = {
+            "brasil":"cristoredentor",
+            "mexico":"playa del carmen",
+            "paris":"torre eiffel",
+            "peru":"macchu pichu",
+            "chile":"rapa nui",
+            "chile":"pucon"
+        }
+        buscar = palabras_clave.get(nombre_limpio, nombre_limpio)
+
+        for archivo in carpeta.iterdir():
+            if archivo.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                if buscar in archivo.stem.lower():
+                    try:
+                        img = Image.open(archivo).convert("RGBA")
+                        ctk_img = ctk.CTkImage(light_image=img, dark_image=img, size=tamaño)
+                        self._refs_imagenes.append(ctk_img)
+                        return ctk_img
+                    except Exception as e:
+                        print("ERROR IMG:", archivo, e)
         return None
-    
-
-    def cargar_imagen(nombre_archivo):
-        ruta_actual = os .path.diarname(os.path.abspath(__file__))
-        ruta_raiz = os .path.dirname(ruta_actual)
-        ruta_imagen = os.path.join(ruta_raiz,"imagenes", nombre_archivo)
-
-        return ruta_imagen
-
-    
-
-    img = self.cargar_imagen(d["nombre"])
-if img:
-    ctk.CTkLabel(tarjeta, image=img, text="").pack(pady=(10, 5), padx=10)
-else:
-    ctk.CTkLabel(tarjeta, text="🌐", font=("Arial", 34)).pack(pady=10)
-
-    clave = (
-        str(nombre_destino)
-        .lower()
-        .replace("á", "a").replace("é", "e").replace("í", "i")
-        .replace("ó", "o").replace("ú", "u")
-    )
-
-    # Busca cualquier archivo en dominio/imagenes que contenga el nombre del destino
-    for archivo in carpeta_img.iterdir():
-        if archivo.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-            nombre_limpio = archivo.stem.lower()
-            if clave in nombre_limpio or nombre_limpio.startswith(clave.replace(" ", "_")):
-                try:
-                    img = Image.open(archivo)
-                    ctk_img = ctk.CTkImage(light_image=img, size=(180, 95))
-                    if not hasattr(self, "_refs_imagenes"):
-                        self._refs_imagenes = []
-                    self._refs_imagenes.append(ctk_img)
-                    return ctk_img
-                except Exception as e:
-                    print("ERROR IMG:", archivo, e)
-                    return None
-    return None
 
     # --- VISTAS PÚBLICAS ---
     def mostrar_inicio(self):
@@ -216,20 +187,29 @@ else:
             if img:
                 ctk.CTkLabel(tarjeta, image=img, text="").pack(pady=(10, 5), padx=10)
             else:
-                ctk.CTkLabel(tarjeta, text="🌎", font=("Arial", 34)).pack(pady=10)
+                ctk.CTkLabel(tarjeta, text="🌐", font=("Arial", 34)).pack(pady=10)
 
             ctk.CTkLabel(tarjeta, text=d["nombre"], font=("Arial", 17, "bold"), text_color=LILA_OSCURO).pack(pady=2)
             ctk.CTkLabel(tarjeta, text=d["pais"], font=("Arial", 12), text_color=TEXTO).pack()
-            ctk.CTkLabel(tarjeta, text=f"Desde ${d['precio_base']:,.0f}", font=("Arial", 14, "bold"), text_color=MENTA_OSCURO).pack(pady=6)
+            ctk.CTkLabel(
+                tarjeta, text=f"Desde ${d['precio_base']:,.0f}",
+                font=("Arial", 14, "bold"), text_color=MENTA_OSCURO
+            ).pack(pady=(2, 10))
 
     def mostrar_destinos(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="🌎 Destinos Turísticos", font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=15)
+        ctk.CTkLabel(
+            self.area_contenido, text="🌎 Destinos Turísticos",
+            font=("Arial", 28, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=15)
         self.mostrar_tarjetas_inicio()
 
     def mostrar_paquetes(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="✈ Paquetes Turísticos", font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=15)
+        ctk.CTkLabel(
+            self.area_contenido, text="✈ Paquetes Turísticos",
+            font=("Arial", 28, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=15)
 
         paquetes = listar_paquetes_db()
         if not paquetes:
@@ -238,17 +218,22 @@ else:
 
         for p in paquetes:
             precio_final = p["precio"] * (1 - p["descuento"] / 100)
-            tarjeta = ctk.CTkFrame(self.area_contenido, fg_color=BLANCO, corner_radius=15, border_width=1, border_color=MENTA)
+            tarjeta = ctk.CTkFrame(
+                self.area_contenido, fg_color=BLANCO,
+                corner_radius=15, border_width=1, border_color=MENTA
+            )
             tarjeta.pack(fill="x", padx=20, pady=8)
 
             info = (
-                f"✈ {p['nombre']} — Destino: {p['destino_nombre']} | Temporada: {p['temporada']}\n"
+                f"✈ {p['nombre']} - Destino: {p['destino_nombre']} | Temporada: {p['temporada']}\n"
                 f"📅 Salida: {p['fecha_salida']} | Duración: {p['duracion_dias']} días\n"
                 f"💰 Precio: ${precio_final:,.0f} (Base: ${p['precio']:,.0f} | Descuento: {p['descuento']}%)\n"
                 f"🎁 Promoción: {p['promocion'] or 'Ninguna'} | 👥 Cupos disponibles: {p['cupos_disponibles']}\n"
                 f"📌 Condiciones: {p['condiciones'] or 'Estándar'}"
             )
-            ctk.CTkLabel(tarjeta, text=info, font=("Arial", 13), text_color=TEXTO, justify="left").pack(side="left", padx=20, pady=15)
+            ctk.CTkLabel(tarjeta, text=info, font=("Arial", 13), text_color=TEXTO, justify="left").pack(
+                side="left", padx=18, pady=12
+            )
 
             if self.usuario_actual and self.usuario_actual["rol"] == "cliente":
                 estado_btn = "normal" if p["cupos_disponibles"] > 0 else "disabled"
@@ -273,8 +258,14 @@ else:
     # --- MIS RESERVAS (CLIENTE: CANCELAR / REPROGRAMAR) ---
     def mostrar_mis_reservas(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="🧾 Mis Reservas", font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=15)
-        ctk.CTkLabel(self.area_contenido, text="Puedes cancelar o reprogramar hasta 48 horas antes de la fecha de salida.", font=("Arial", 12), text_color=TEXTO).pack(pady=(0, 10))
+        ctk.CTkLabel(
+            self.area_contenido, text="📋 Mis Reservas",
+            font=("Arial", 28, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=10)
+        ctk.CTkLabel(
+            self.area_contenido, text="Puedes cancelar o reprogramar hasta 48 horas antes de la fecha de salida.",
+            font=("Arial", 13), text_color=TEXTO
+        ).pack(pady=4)
 
         reservas = listar_reservas_usuario_db(self.usuario_actual["id"])
         if not reservas:
@@ -286,11 +277,13 @@ else:
             tarjeta.pack(fill="x", padx=20, pady=8)
 
             info = (
-                f"🔖 Reserva #{r['id']} — {r['paquete_nombre']} ({r['destino_nombre']})\n"
+                f"🎫 Reserva #{r['id']} - {r['paquete_nombre']} ({r['destino_nombre']})\n"
                 f"📅 Fecha salida: {r['fecha_salida']} | Pasajeros: {r['cantidad_personas']}\n"
                 f"💰 Total pagado: ${r['total_pagado']:,.0f} | Estado: {r['estado'].upper()}"
             )
-            ctk.CTkLabel(tarjeta, text=info, font=("Arial", 13), text_color=TEXTO, justify="left").pack(side="left", padx=20, pady=15)
+            ctk.CTkLabel(tarjeta, text=info, font=("Arial", 13), text_color=TEXTO, justify="left").pack(
+                side="left", padx=18, pady=12
+            )
 
             if r["estado"] != "cancelada":
                 panel_btns = ctk.CTkFrame(tarjeta, fg_color="transparent")
@@ -323,20 +316,28 @@ else:
     def mostrar_login(self, rol_esperado="cliente"):
         self.limpiar_contenido()
         titulo = "🔐 Login Cliente" if rol_esperado == "cliente" else "🛡 Login Administrador"
-        ctk.CTkLabel(self.area_contenido, text=titulo, font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=20)
+        ctk.CTkLabel(self.area_contenido, text=titulo, font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=15)
+
+        img_login = self.cargar_imagen("paris" if rol_esperado == "cliente" else "rapa_nui", tamaño=(280, 140))
+        if img_login:
+            ctk.CTkLabel(self.area_contenido, image=img_login, text="").pack(pady=(0, 12))
 
         if rol_esperado == "administrador":
-            ctk.CTkLabel(self.area_contenido, text="Acceso por defecto: admin@viajes.cl / admin123", font=("Arial", 12), text_color=TEXTO).pack(pady=5)
+            ctk.CTkLabel(
+                self.area_contenido, text="Acceso por defecto: admin@viajes.cl / admin123",
+                font=("Arial", 12), text_color=TEXTO
+            ).pack(pady=(0, 8))
 
-        self.entrada_correo = ctk.CTkEntry(self.area_contenido, placeholder_text="Correo electrónico", width=350, height=45)
+        self.entrada_correo = ctk.CTkEntry(self.area_contenido, placeholder_text="Correo electrónico", width=350, height=42)
         self.entrada_correo.pack(pady=10)
-        self.entrada_password = ctk.CTkEntry(self.area_contenido, placeholder_text="Contraseña", show="*", width=350, height=45)
+        self.entrada_password = ctk.CTkEntry(self.area_contenido, placeholder_text="Contraseña", show="*", width=350, height=42)
         self.entrada_password.pack(pady=10)
 
         ctk.CTkButton(
             self.area_contenido, text="Ingresar",
             command=lambda: self.procesar_login(rol_esperado),
-            fg_color=LILA_OSCURO if rol_esperado == "cliente" else MENTA_OSCURO, width=200, height=45
+            fg_color=LILA_OSCURO if rol_esperado == "cliente" else MENTA_OSCURO,
+            width=200, height=45
         ).pack(pady=20)
 
     def procesar_login(self, rol_esperado):
@@ -354,7 +355,10 @@ else:
     # --- REGISTRO CLIENTE (DOBLE CONFIRMACIÓN) ---
     def mostrar_registro(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="📝 Crear Cuenta de Cliente", font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=20)
+        ctk.CTkLabel(
+            self.area_contenido, text="📝 Crear Cuenta de Cliente",
+            font=("Arial", 28, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=20)
 
         self.entrada_nombre = ctk.CTkEntry(self.area_contenido, placeholder_text="Nombre completo", width=350, height=42)
         self.entrada_nombre.pack(pady=8)
@@ -365,7 +369,10 @@ else:
         self.entrada_confirmar_password = ctk.CTkEntry(self.area_contenido, placeholder_text="Confirmar contraseña", show="*", width=350, height=42)
         self.entrada_confirmar_password.pack(pady=8)
 
-        ctk.CTkButton(self.area_contenido, text="Registrarse", command=self.registrar_usuario, fg_color=MENTA_OSCURO, width=200, height=45).pack(pady=20)
+        ctk.CTkButton(
+            self.area_contenido, text="Registrarse", command=self.registrar_usuario,
+            fg_color=MENTA_OSCURO, width=200, height=45
+        ).pack(pady=20)
 
     def registrar_usuario(self):
         exito, msg = Autenticacion.registrar_cliente(
@@ -381,7 +388,10 @@ else:
     # --- CAMBIAR CONTRASEÑA (DOBLE CONFIRMACIÓN) ---
     def mostrar_cambiar_password(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="🔑 Cambiar Contraseña", font=("Arial", 28, "bold"), text_color=LILA_OSCURO).pack(pady=20)
+        ctk.CTkLabel(
+            self.area_contenido, text="🔑 Cambiar Contraseña",
+            font=("Arial", 28, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=20)
 
         self.entrada_pass_actual = ctk.CTkEntry(self.area_contenido, placeholder_text="Contraseña actual", show="*", width=350, height=42)
         self.entrada_pass_actual.pack(pady=8)
@@ -390,7 +400,10 @@ else:
         self.entrada_pass_nueva_confirmar = ctk.CTkEntry(self.area_contenido, placeholder_text="Confirmar nueva contraseña", show="*", width=350, height=42)
         self.entrada_pass_nueva_confirmar.pack(pady=8)
 
-        ctk.CTkButton(self.area_contenido, text="Actualizar contraseña", command=self.procesar_cambio_password, fg_color=MENTA_OSCURO, width=220, height=45).pack(pady=20)
+        ctk.CTkButton(
+            self.area_contenido, text="Actualizar contraseña", command=self.procesar_cambio_password,
+            fg_color=MENTA_OSCURO, width=220, height=45
+        ).pack(pady=20)
 
     def procesar_cambio_password(self):
         exito, msg = Autenticacion.cambiar_password(
@@ -406,7 +419,10 @@ else:
     # --- PANEL ADMIN: CREAR, EDITAR Y ELIMINAR PAQUETES ---
     def mostrar_gestion_paquetes(self):
         self.limpiar_contenido()
-        ctk.CTkLabel(self.area_contenido, text="⚙ Gestión de Paquetes Turísticos", font=("Arial", 26, "bold"), text_color=LILA_OSCURO).pack(pady=10)
+        ctk.CTkLabel(
+            self.area_contenido, text="⚙ Gestión de Paquetes Turísticos",
+            font=("Arial", 26, "bold"), text_color=LILA_OSCURO
+        ).pack(pady=10)
 
         ctk.CTkButton(
             self.area_contenido, text="➕ Crear Nuevo Paquete",
@@ -425,8 +441,14 @@ else:
 
             panel = ctk.CTkFrame(fila, fg_color="transparent")
             panel.pack(side="right", padx=10)
-            ctk.CTkButton(panel, text="Editar", width=80, fg_color=LILA_OSCURO, command=lambda paq=p: self.mostrar_formulario_paquete(paq)).pack(side="left", padx=4)
-            ctk.CTkButton(panel, text="Eliminar", width=80, fg_color=ROJO, command=lambda pid=p["id"]: self.accion_eliminar_paquete(pid)).pack(side="left", padx=4)
+            ctk.CTkButton(
+                panel, text="Editar", width=80, fg_color=LILA_OSCURO,
+                command=lambda paq=p: self.mostrar_formulario_paquete(paq)
+            ).pack(side="left", padx=4)
+            ctk.CTkButton(
+                panel, text="Eliminar", width=80, fg_color=ROJO,
+                command=lambda pid=p["id"]: self.accion_eliminar_paquete(pid)
+            ).pack(side="left", padx=4)
 
     def mostrar_formulario_paquete(self, paquete=None):
         self.limpiar_contenido()
@@ -485,8 +507,8 @@ else:
             except ValueError:
                 messagebox.showerror("Datos inválidos", "Revisa precios, fechas, cupos y que el descuento esté entre 0 y 100.")
 
-        ctk.CTkButton(self.area_contenido, text="Guardar", command=guardar, fg_color=MENTA_OSCURO, width=200, height=42).pack(pady=15)
-        ctk.CTkButton(self.area_contenido, text="Volver", command=self.mostrar_gestion_paquetes, fg_color=LILA, width=150, height=35).pack(pady=4)
+        ctk.CTkButton(self.area_contenido, text="Guardar", command=guardar, fg_color=MENTA_OSCURO, width=200, height=42).pack(pady=10)
+        ctk.CTkButton(self.area_contenido, text="Volver", command=self.mostrar_gestion_paquetes, fg_color=LILA, width=150, height=36).pack(pady=4)
 
     def accion_eliminar_paquete(self, paquete_id):
         if not messagebox.askyesno("Confirmar", "¿Seguro que deseas eliminar este paquete?"):
